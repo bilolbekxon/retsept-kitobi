@@ -1,0 +1,26 @@
+{
+  // Test Results'ni o'chirish
+  "testing.openTesting": "neverOpen",
+  "testing.automaticallyOpenPeekView": "never",
+  "testing.defaultGutterClickAction": "contextMenu",
+  "testing.followRunningTest": false,
+  "testing.saveBeforeTest": false,
+  
+  // Debug Console'da Flutter outputni ko'rsatish
+  "dart.flutterRunLogFile": "${workspaceFolder}/flutter_run.log",
+  "dart.debugExternalPackageLibraries": false,
+  "dart.debugSdkLibraries": false,
+  
+  // Flutter console outputni yaxshilash
+  "dart.showDartPadSampleCodeLens": false,
+  "dart.previewFlutterUiGuides": true,
+  "dart.previewFlutterUiGuidesCustomTracking": true,
+  
+  // Panel sozlamalari
+  "workbench.panel.defaultLocation": "bottom",
+  
+  // Test natijalarini butunlay o'chirish
+  "dart.showTestCodeLens": false,
+  "dart.runTestsWhenFileSaved": false,
+  "testing.automaticallyOpenTestResults": "neverOpen"
+}

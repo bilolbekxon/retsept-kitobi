@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>App Icon Generator</title>
+</head>
+<body>
+    <canvas id="canvas" width="1024" height="1024"></canvas>
+    <br>
+    <button onclick="downloadIcon()">Download Icon</button>
+    
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Create gradient background
+        const gradient = ctx.createLinearGradient(0, 0, 1024, 1024);
+        gradient.addColorStop(0, '#FF69B4');    // Hot pink
+        gradient.addColorStop(0.5, '#FF1493');  // Deep pink
+        gradient.addColorStop(1, '#FF69B4');    // Hot pink
+        
+        // Fill background
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 1024, 1024);
+        
+        // Draw white circle background for icon
+        ctx.fillStyle = 'white';
+        ctx.beginPath();
+        ctx.arc(512, 512, 320, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Draw restaurant/recipe icon
+        ctx.fillStyle = '#FF1493';
+        
+        // Fork (left)
+        ctx.fillRect(300, 350, 40, 400);
+        ctx.fillRect(280, 350, 20, 150);
+        ctx.fillRect(340, 350, 20, 150);
+        
+        // Knife (right)
+        ctx.beginPath();
+        ctx.moveTo(650, 350);
+        ctx.lineTo(680, 350);
+        ctx.lineTo(680, 650);
+        ctx.lineTo(670, 750);
+        ctx.lineTo(660, 750);
+        ctx.lineTo(650, 650);
+        ctx.closePath();
+        ctx.fill();
+        
+        // Spoon (middle)
+        ctx.beginPath();
+        ctx.ellipse(480, 400, 50, 60, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(460, 450, 40, 300);
+        
+        function downloadIcon() {
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'app_icon.png';
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+    </script>
+</body>
+</html>

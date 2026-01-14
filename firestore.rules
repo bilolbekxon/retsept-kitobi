@@ -1,0 +1,109 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    
+    // Users collection - Foydalanuvchi o'z ma'lumotlarini o'qiy va yoza oladi
+    match /users/{userId} {
+      // O'z profilini o'qish va yozish
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId);
+      
+      // Recipes subcollection - YANGILANDI
+      match /recipes/{recipeId} {
+        // Authenticated foydalanuvchilar o'qiy oladi
+        allow read: if isSignedIn();
+        // Faqat egasi yoza oladi
+        allow create: if isOwner(userId);
+        allow update, delete: if isOwner(userId);
+      }
+      
+      // Points History subcollection
+      match /pointsHistory/{historyId} {
+        // O'z ball tarixini ko'rish va yozish
+        allow read, write: if isOwner(userId);
+      }
+      
+      // Milestones subcollection
+      match /milestones/{milestoneId} {
+        // O'z milestone'larini ko'rish va yozish
+        allow read, write: if isOwner(userId);
+      }
+      
+      // Achievements subcollection
+      match /achievements/{achievementId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      // Daily Challenges subcollection
+      match /dailyChallenges/{challengeId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+    
+    // Public Profiles - Barcha foydalanuvchilar o'qiy oladi
+    match /publicProfiles/{userId} {
+      // Hamma o'qiy oladi (username va avatar ko'rish uchun)
+      allow read: if true;
+      
+      // Faqat o'z profilini yozish mumkin
+      allow create, update: if isOwner(userId);
+      allow delete: if isOwner(userId);
+    }
+    
+    // Ratings - Barcha foydalanuvchilar o'qiy oladi
+    match /ratings/{userId} {
+      // Hamma o'qiy oladi (leaderboard uchun)
+      allow read: if true;
+      
+      // Faqat authenticated foydalanuvchilar yozishi mumkin
+      allow create, update: if isSignedIn();
+      allow delete: if isOwner(userId);
+    }
+    
+    // Weekly History - Barcha foydalanuvchilar o'qiy oladi
+    match /weeklyHistory/{weekId} {
+      allow read: if true;
+      
+      match /users/{userId} {
+        // Hamma o'qiy oladi
+        allow read: if true;
+        
+        // Faqat authenticated foydalanuvchilar yozishi mumkin
+        allow create, update: if isSignedIn();
+        allow delete: if isOwner(userId);
+      }
+    }
+    
+    // Settings - Foydalanuvchi sozlamalari
+    match /settings/{userId} {
+      // O'z sozlamalarini o'qish va yozish
+      allow read, write: if isOwner(userId);
+    }
+    
+    // Recipe Collections - Global recipes (agar kerak bo'lsa)
+    match /recipes/{recipeId} {
+      // Hamma o'qiy oladi
+      allow read: if isSignedIn();
+      // Faqat authenticated users yoza oladi
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && 
+        resource.data.userId == request.auth.uid;
+    }
+    
+    // Notifications
+    match /notifications/{userId} {
+      match /items/{notificationId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}
